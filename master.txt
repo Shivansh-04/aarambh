@@ -1,0 +1,74 @@
+aarambh/
+├─ app/
+│  ├─ _layout.tsx            # fonts + provider + root stack
+│  └─ (tabs)/
+│     ├─ _layout.tsx         # custom bottom tab bar
+│     ├─ index.tsx           # Home screen
+│     ├─ log.tsx             # Log screen
+│     └─ soon.tsx            # Coming soon screen
+│
+├─ src/
+│  ├─ theme/
+│  │  ├─ colors.ts
+│  │  ├─ fonts.ts
+│  │  ├─ layout.ts           # spacing, radius, shadows
+│  │  └─ index.ts
+│  │
+│  ├─ types/
+│  │  └─ index.ts            # Habit, Log, Goal, SleepEntry, AppData
+│  │
+│  ├─ data/
+│  │  ├─ seed.ts             # first-launch sample data
+│  │  └─ quotes.ts           # local daily quotes
+│  │
+│  ├─ utils/
+│  │  ├─ date.ts             # keys, week range, month grid
+│  │  ├─ sleep.ts            # duration math, formatting
+│  │  └─ stats.ts            # streak, monthly %, goal counts
+│  │
+│  ├─ store/
+│  │  ├─ storage.ts          # AsyncStorage load/save
+│  │  └─ AppContext.tsx      # provider + useApp hook + all actions
+│  │
+│  └─ components/
+│     ├─ ui/
+│     │  ├─ Card.tsx
+│     │  ├─ Check.tsx
+│     │  ├─ Bar.tsx          # progress bar
+│     │  ├─ AddBtn.tsx
+│     │  ├─ Sheet.tsx        # bottom-sheet modal wrapper
+│     │  ├─ Field.tsx        # text input
+│     │  └─ Nav.tsx          # "< label >" stepper
+│     ├─ home/
+│     │  ├─ Header.tsx
+│     │  ├─ Reflection.tsx
+│     │  ├─ Habits.tsx
+│     │  ├─ Tracker.tsx
+│     │  ├─ AddHabit.tsx
+│     │  ├─ SleepForm.tsx
+│     │  └─ SleepChart.tsx
+│     └─ log/
+│        ├─ Calendar.tsx
+│        ├─ DailyLogs.tsx
+│        ├─ AddLog.tsx
+│        ├─ Goals.tsx        # reused for week + month
+│        └─ AddGoal.tsx
+│
+├─ app.json
+├─ package.json
+└─ tsconfig.json
+
+
+---Setup: create the project, install packages, clean the template
+---Theme: colors, fonts, layout constants, font loading
+---Types + utils + seed data: date helpers, sleep math, streak and % logic
+Store: AsyncStorage helper + context with all actions
+UI primitives: Card, Check, Bar, AddBtn, Sheet, Field, Nav
+Tab layout: custom bottom bar (Home / Log / Soon) with the tinted pill
+Home, part 1: header, streak badge, reflection card
+Home, part 2: habits, monthly tracker, add-habit modal
+Home, part 3: sleep form with pickers, SVG chart, duration badge
+Log, part 1: calendar
+Log, part 2: daily logs and add-log modal
+Log, part 3: week and month goals, add-goal modal
+Soon screen and polish: empty states, keyboard handling, small fixes
